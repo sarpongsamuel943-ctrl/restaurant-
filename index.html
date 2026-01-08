@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Taste | Luxury Restaurant</title>
+
+<style>
+:root{
+  --gold:#c9a24d;
+  --dark:#0b0b0b;
+  --light:#f5f5f5;
+  --muted:#b3b3b3;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+body{
+  background:var(--dark);
+  color:var(--light);
+  line-height:1.6;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  z-index:100;
+  background:rgba(0,0,0,0.85);
+  border-bottom:1px solid #222;
+}
+
+nav{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:2px;
+}
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+
+nav ul li a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+}
+
+nav ul li a:hover{
+  color:var(--gold);
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+    url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.hero h1{
+  font-size:3.5rem;
+  color:var(--gold);
+}
+
+.hero p{
+  max-width:700px;
+  margin:20px auto;
+  color:#ddd;
+}
+
+.hero button{
+  padding:14px 28px;
+  background:var(--gold);
+  border:none;
+  color:black;
+  font-weight:700;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  padding:80px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.section-title h2{
+  color:var(--gold);
+  font-size:2.5rem;
+}
+
+.section-title p{
+  color:var(--muted);
+}
+
+/* MENU */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.menu-card{
+  background:#111;
+  border-radius:15px;
+  padding:25px;
+  border:1px solid #222;
+  transition:0.3s;
+}
+
+.menu-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.menu-card h3{
+  color:var(--gold);
+}
+
+.price{
+  color:#fff;
+  font-weight:700;
+  margin-top:10px;
+}
+
+/* PREMIUM / LUXURY TAG */
+.tag{
+  display:inline-block;
+  padding:4px 10px;
+  font-size:12px;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+
+.premium{
+  background:#1e293b;
+  color:#38bdf8;
+}
+
+.luxury{
+  background:#3b1d0f;
+  color:var(--gold);
+}
+
+/* ABOUT */
+.about{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.about img{
+  width:100%;
+  border-radius:15px;
+}
+
+/* RESERVATION */
+form{
+  background:#111;
+  padding:30px;
+  border-radius:15px;
+  max-width:600px;
+  margin:auto;
+}
+
+form input, form select{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:none;
+}
+
+form button{
+  width:100%;
+  padding:14px;
+  background:var(--gold);
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  padding:40px 20px;
+  text-align:center;
+  color:#777;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .about{
+    grid-template-columns:1fr;
+  }
+  .hero h1{
+    font-size:2.5rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Royal Taste</div>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Luxury Dining Experience</h1>
+    <p>Where premium taste meets elegant atmosphere. Crafted for those who value excellence.</p>
+    <button onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">
+      Reserve a Table
+    </button>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="section-title">
+    <h2>Our Menu</h2>
+    <p>Premium & Luxury Selections</p>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="tag premium">Premium</span>
+      <h3>Grilled Salmon</h3>
+      <p>Fresh Atlantic salmon with herbs</p>
+      <div class="price">GH₵ 180</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="tag luxury">Luxury</span>
+      <h3>Wagyu Beef Steak</h3>
+      <p>Japanese A5 Wagyu grilled to perfection</p>
+      <div class="price">GH₵ 450</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="tag premium">Premium</span>
+      <h3>Seafood Pasta</h3>
+      <p>Prawns, calamari & creamy sauce</p>
+      <div class="price">GH₵ 160</div>
+    </div>
+
+    <div class="menu-card">
+      <span class="tag luxury">Luxury</span>
+      <h3>Gold Dessert</h3>
+      <p>Chocolate mousse with edible gold</p>
+      <div class="price">GH₵ 250</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>About Us</h2>
+    <p>Fine dining redefined</p>
+  </div>
+
+  <div class="about">
+    <div>
+      <p>
+        Royal Taste is a premium luxury restaurant offering a refined culinary journey.
+        Our chefs craft every dish with passion, using only the finest ingredients.
+      </p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c">
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="section-title">
+    <h2>Reservation</h2>
+    <p>Book your luxury experience</p>
+  </div>
+
+  <form>
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="date" required>
+    <select>
+      <option>Premium Table</option>
+      <option>Luxury Private Table</option>
+    </select>
+    <button>Reserve Now</button>
+  </form>
+</section>
+
+<footer id="contact">
+  <p>📍 Kumasi • ☎ +233 59 000 0000</p>
+  <p>© 2026 Royal Taste Restaurant</p>
+</footer>
+
+</body>
+</html>
